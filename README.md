@@ -1,14 +1,16 @@
 # cFullLib
 
-A collection of custom C libraries built as part of the 42 school curriculum. One repo, one `make` command — all three libraries ready to use.
+A collection of custom C libraries built as part of the 42 school curriculum. One repo, one `make` command — one single `cFullLib.a` library ready to use.
 
 ## Libraries
 
-| Library | Output | Description |
-|---------|--------|-------------|
-| **libft** | `libft.a` | 42+ reimplemented standard C functions (strings, memory, linked lists, I/O) |
-| **ft_printf** | `libftprintf.a` | Custom `printf` supporting `%c %s %p %d %i %u %x %X %%` |
-| **GET_NEXT_LINE** | `libgnl.a` | Reads a file descriptor line by line with configurable buffer size |
+| Library | Description |
+|---------|-------------|
+| **LIBFT** | 42+ reimplemented standard C functions (strings, memory, linked lists, I/O) |
+| **FT_PRINTF** | Custom `printf` supporting `%c %s %p %d %i %u %x %X %%` |
+| **GET_NEXT_LINE** | Reads a file descriptor line by line with configurable buffer size |
+
+All three are merged into a single **`cFullLib.a`** static library.
 
 ## Quick Start
 
@@ -22,12 +24,12 @@ make
 
 | Command | Description |
 |---------|-------------|
-| `make` | Build all three libraries |
-| `make libft` | Build libft only (with bonus) |
+| `make` | Build all and merge into `cFullLib.a` |
+| `make libft` | Build libft only |
 | `make printf` | Build ft_printf only |
 | `make gnl` | Build get_next_line only |
 | `make clean` | Remove object files |
-| `make fclean` | Remove object files and libraries |
+| `make fclean` | Remove object files and all libraries |
 | `make re` | Full rebuild |
 
 ## Using in Your Project
@@ -38,10 +40,10 @@ make
 #include "GET_NEXT_LINE/get_next_line.h"
 ```
 
-Compile with:
+Compile with the single library:
 
 ```bash
-cc your_file.c -L LIBFT -lft -L FT_PRINTF -lftprintf -L GET_NEXT_LINE -lgnl \
+cc your_file.c -L /path/to/cFullLib -lcFullLib \
    -I LIBFT/includes -I FT_PRINTF/include -I GET_NEXT_LINE -o your_program
 ```
 
@@ -49,7 +51,7 @@ cc your_file.c -L LIBFT -lft -L FT_PRINTF -lftprintf -L GET_NEXT_LINE -lgnl \
 
 ```
 cFullLib/
-├── Makefile              # Unified build
+├── Makefile              # Unified build -> cFullLib.a
 ├── README.md
 ├── LIBFT/                # Standard C functions library
 ├── FT_PRINTF/            # printf implementation
